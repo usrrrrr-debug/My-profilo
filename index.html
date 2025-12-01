@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>bakrou abd el fetah — Freelancer</title>
+<meta name="description" content="موقع شخصي لبكرو عبد الفتاح — Freelancer، خدمات تطوير وتصميم وحلول تقنية" />
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#071028; --bg2:#0f1b34; --glass: rgba(255,255,255,0.05);
+  --accent1: #6c9cff; --accent2: #7ef0b7; --muted: rgba(255,255,255,0.75);
+  --glass-border: rgba(255,255,255,0.08); --card: rgba(255,255,255,0.03);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:'Inter', Tahoma, Arial, sans-serif;
+  background: linear-gradient(135deg,var(--bg1),var(--bg2));
+  color:#eaf2ff;padding:20px;
+}
+
+/* header */
+.header{
+  max-width:980px;margin:8px auto;display:flex;justify-content:space-between;align-items:center;gap:12px;
+}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),#3b6ef2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;color:#fff}
+.nav{display:flex;gap:8px}
+.nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+.nav a.cta{background:linear-gradient(90deg,var(--accent1),#3b6ef2);color:white}
+
+/* layout */
+.main{max-width:980px;margin:20px auto;display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:820px){ .main{grid-template-columns:1fr 360px} }
+
+/* hero */
+.hero{background:var(--glass);border:1px solid var(--glass-border);padding:22px;border-radius:14px;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:14px}
+@media(min-width:820px){ .hero{flex-direction:row;align-items:center;justify-content:space-between} }
+.title{font-size:22px;font-weight:700;margin:0}
+.subtitle{color:var(--muted);margin:0;font-weight:500}
+
+/* buttons */
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.btn{padding:10px 14px;border-radius:12px;border:none;font-weight:600;cursor:pointer;background:linear-gradient(90deg,var(--accent1),#3b6ef2);color:white}
+.btn.ghost{background:transparent;border:1px solid var(--glass-border);color:var(--muted);box-shadow:none}
+
+/* sections */
+.section{background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px;padding:18px;border:1px solid var(--glass-border)}
+.grid{display:grid;gap:12px}
+.services-grid{grid-template-columns: repeat(auto-fit,minmax(220px,1fr))}
+
+/* card */
+.card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.card h3{margin:0 0 8px 0;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+
+/* portfolio */
+.portfolio-grid{display:grid;grid-template-columns: repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.thumb{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);background:#0a1324;height:120px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+/* aside */
+.aside-contact .card{cursor:pointer}
+
+/* footer */
+.footer{max-width:980px;margin:20px auto;display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+
+/* modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;z-index:60}
+.modal{width:100%;max-width:720px;background:linear-gradient(180deg,rgba(255,255,255,0.03),transparent);border-radius:12px;padding:18px;border:1px solid var(--glass-border);backdrop-filter:blur(8px)}
+.form-row{display:flex;gap:10px;flex-wrap:wrap}
+.input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf2ff}
+textarea{min-height:120px;resize:vertical}
+.small{width:48%}
+.file-note{font-size:13px;color:var(--muted);margin-top:6px}
+
+/* subtle animations */
+.fade-in{animation: fadeIn .6s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none)}
+</style>
+</head>
+<body>
+
+<header class="header fade-in">
+  <div class="brand">
+    <div class="logo" id="logo-txt">BF</div>
+    <div>
+      <div style="font-weight:700" id="ownerTitle">bakrou abd el fetah</div>
+      <div style="font-size:13px;color:var(--muted)" id="ownerSpec">Freelancer</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="#services">الخدمات</a>
+    <a href="#work">أعمالي</a>
+    <a href="#contact" class="cta" onclick="openContact()">راسلني</a>
+    <a class="cta" href="#hire" onclick="openOffer()">عرض عمل</a>
+  </nav>
+</header>
+
+<main class="main">
+  <section>
+    <div class="hero fade-in">
+      <div style="flex:1">
+        <h1 class="title">مرحبا، أنا <span id="ownerName">bakrou abd el fetah</span></h1>
+        <p class="subtitle">Freelancer — أقدّم خدمات تقنية وتصميمية حسب طلب العميل. مبتدئ لكن متعلم وجاهز للعمل.</p>
+
+        <div class="actions">
+          <button class="btn" onclick="openOffer()">اطلب عرض عمل</button>
+          <button class="btn ghost" onclick="openContact()">راسلني الآن</button>
+          <a class="btn ghost" id="downloadCv" href="#" download>تحميل السيرة الذاتية</a>
+        </div>
+      </div>
+
+      <div style="min-width:160px;text-align:center">
+        <div style="width:140px;height:140px;border-radius:18px;background:linear-gradient(135deg,var(--accent1),#4db0ff);display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;box-shadow:0 10px 30px rgba(59,110,242,0.12);" id="logoShort">BF</div>
+        <div style="margin-top:10px;color:var(--muted);font-size:13px">موقع شخصي • متوفر للعمل عن بُعد</div>
+      </div>
+    </div>
+
+    <div class="section fade-in" id="services" style="margin-top:14px">
+      <h2 style="margin:0 0 10px 0">خدماتي (اختيارية)</h2>
+      <p style="color:var(--muted);margin:0 0 10px 0">أعرض خدمات عامة قابلة للتخصيص حسب طلبك. يمكنك تعديل النصوص لاحقًا.</p>
+      <div class="grid services-grid">
+        <div class="card">
+          <h3>تطوير واجهات ويب</h3>
+          <p>تصميم صفحات حديثة، responsive، تحويل أفكارك إلى واجهة مستخدم جذابة.</p>
+        </div>
+        <div class="card">
+          <h3>حل مشاكل تقنية</h3>
+          <p>تشخيص الأعطال، إعداد أنظمة، نصائح تقنية سريعة وفعالة.</p>
+        </div>
+        <div class="card">
+          <h3>برمجة بلغة C (تعليمي)</h3>
+          <p>مشاريع تعليمية وخوارزميات بسيطة مناسبة للطلاب والمشاريع الجامعية.</p>
+        </div>
+        <div class="card">
+          <h3>أدوات ويب بسيطة</h3>
+          <p>بناء حاسبات وأدوات صغيرة تساعد التجار والطلاب (قابل للتطوير).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section fade-in" id="work" style="margin-top:14px">
+      <h2 style="margin:0 0 10px 0">أعمال سابقة (نماذج)</h2>
+      <div class="portfolio-grid">
+        <div class="thumb">مشروع تجريبي 1</div>
+        <div class="thumb">مشروع تجريبي 2</div>
+        <div class="thumb">مشروع تجريبي 3</div>
+        <div class="thumb">مشروع تجريبي 4</div>
+      </div>
+    </div>
+
+    <div class="section fade-in" style="margin-top:14px">
+      <h2 style="margin:0 0 10px 0">نبذة عني</h2>
+      <p style="color:var(--muted);margin:0 0 12px 0">
+        أنا <strong id="ownerName2">bakrou abd el fetah</strong> — Freelancer. أعمل على تنفيذ طلبات تصميم و برمجة بسيطة، أتعلم باستمرار ومرن في العمل حسب متطلبات العميل.
+      </p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" href="#" onclick="openOffer()">أطلب عرض</a>
+        <a class="btn ghost" href="mailto:bakrouabdelfetah@gmail.com">أرسل إيميل</a>
+      </div>
+    </div>
+  </section>
+
+  <aside>
+    <div class="section fade-in aside-contact">
+      <h3 style="margin:0 0 8px 0">تواصل معي</h3>
+      <p style="color:var(--muted);margin:0 0 12px 0">اختر الوسيلة المفضلة:</p>
+
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <a class="card" id="waCard" onclick="openWA(event)" style="display:flex;flex-direction:column;gap:6px">
+          <strong>WhatsApp</strong>
+          <div style="color:var(--muted);font-size:13px" id="waNote">سأضيف رقم الوتساب لاحقًا</div>
+        </a>
+
+        <a class="card" id="igCard" href="#" style="display:flex;flex-direction:column;gap:6px">
+          <strong>Instagram</strong>
+          <div style="color:var(--muted);font-size:13px" id="igNote">سأضيف رابط الإنستغرام لاحقًا</div>
+        </a>
+
+        <a class="card" id="mailCard" href="mailto:bakrouabdelfetah@gmail.com">
+          <strong>البريد الإلكتروني</strong>
+          <div style="color:var(--muted);font-size:13px">bakrouabdelfetah@gmail.com</div>
+        </a>
+
+        <a class="card" id="phoneCard" href="#" onclick="callMe(event)">
+          <strong>اتصل بي</strong>
+          <div style="color:var(--muted);font-size:13px">اضغط للاتصال</div>
+        </a>
+      </div>
+
+      <div style="margin-top:12px;color:var(--muted);font-size:13px">
+        <div>موقع: <a href="#" style="color:var(--accent2);text-decoration:none" id="mapLink">عرض الخريطة</a></div>
+        <div style="margin-top:6px">ساعات العمل: مرن — حسب الاتفاق</div>
+      </div>
+    </div>
+
+    <div class="section fade-in" style="margin-top:12px">
+      <h3 style="margin:0 0 8px 0">طلب سريع</h3>
+      <form onsubmit="event.preventDefault(); openContact(true)">
+        <input class="input" placeholder="اسمك" id="quickName" />
+        <input class="input" placeholder="البريد الإلكتروني" id="quickMail" style="margin-top:8px" />
+        <button class="btn" style="margin-top:8px">أرسل رسالة</button>
+      </form>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div>© <span id="year"></span> bakrou abd el fetah — جميع الحقوق محفوظة</div>
+  <div style="display:flex;gap:8px">
+    <a href="#" style="color:var(--muted);text-decoration:none">سياسة الخصوصية</a>
+    <a href="#" style="color:var(--muted);text-decoration:none">اتصل بنا</a>
+  </div>
+</footer>
+
+<!-- CONTACT MODAL -->
+<div class="modal-backdrop" id="modalContact">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <h2 id="contactTitle">راسلني</h2>
+    <p style="color:var(--muted);margin-top:6px">املأ النموذج وسيُفتح تطبيق الإيميل لإرسال الرسالة إلى بريدك.</p>
+
+    <form id="contactForm" onsubmit="handleContactSubmit(event)">
+      <div class="form-row" style="margin-top:12px">
+        <input class="input small" name="name" placeholder="الاسم" id="c_name" required />
+        <input class="input small" name="email" placeholder="البريد الإلكتروني" id="c_email" type="email" required />
+      </div>
+      <div style="margin-top:10px">
+        <input class="input" name="subject" placeholder="الموضوع (اختياري)" id="c_subject" />
+      </div>
+      <div style="margin-top:10px">
+        <textarea name="message" placeholder="نص الرسالة..." id="c_message" required></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+        <button type="button" class="btn ghost" onclick="closeContact()">إلغاء</button>
+        <button type="submit" class="btn">إرسال الرسالة</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- OFFER MODAL -->
+<div class="modal-backdrop" id="modalOffer">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
+    <h2 id="offerTitle">تقديم عرض عمل</h2>
+    <p style="color:var(--muted);margin-top:6px">املأ تفاصيل العرض وسيُفتح تطبيق الإيميل لإرسالها.</p>
+
+    <form id="offerForm" onsubmit="handleOfferSubmit(event)">
+      <div class="form-row" style="margin-top:12px">
+        <input class="input small" name="company" placeholder="اسم الشركة / العميل" id="o_company" required />
+        <input class="input small" name="contactEmail" placeholder="البريد الإلكتروني" id="o_email" type="email" required />
+      </div>
+      <div style="margin-top:10px">
+        <input class="input" name="role" placeholder="الوظيفة / وصف مختصر" id="o_role" />
+      </div>
+      <div style="margin-top:10px">
+        <textarea name="details" placeholder="تفاصيل المشروع و المدة و الميزانية..." id="o_details" required></textarea>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-top:12px;justify-content:flex-end">
+        <button type="button" class="btn ghost" onclick="closeOffer()">إلغاء</button>
+        <button type="submit" class="btn">إرسال العرض</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+/* =========== CONFIG =========== */
+const CONFIG = {
+  name: "bakrou abd el fetah",
+  specialty: "Freelancer",
+  email: "bakrouabdelfetah@gmail.com",
+  whatsappNumber: "", // اتركها فارغة الآن، عند الإضافة ضع بدون علامة +, مثال: "213661234567"
+  instagramUrl: "",   // ضع رابط الانستغرام إذا رغبت
+  cvUrl: "#" ,       // رابط لتحميل السيرة الذاتية (مثلاً ملف في GitHub)
+  mapUrl: "#"        // إن أردت وضع موقعك
+};
+/* ============================== */
+
+document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('ownerName').textContent = CONFIG.name;
+document.getElementById('ownerName2').textContent = CONFIG.name;
+document.getElementById('ownerTitle').textContent = CONFIG.name;
+document.getElementById('ownerSpec').textContent = CONFIG.specialty;
+document.getElementById('downloadCv').href = CONFIG.cvUrl;
+document.getElementById('logo-txt').textContent = (CONFIG.name.split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase());
+document.getElementById('logoShort').textContent = (CONFIG.name.split(' ').map(n=>n[0]).slice(0,2).join('').toUpperCase());
+document.getElementById('mapLink').href = CONFIG.mapUrl || "#";
+
+/* show/hide contact methods if empty */
+if(!CONFIG.whatsappNumber){
+  document.getElementById('waNote').textContent = "سأضيف رقم الوتساب لاحقًا";
+  document.getElementById('waCard').style.opacity = "0.7";
+}
+if(!CONFIG.instagramUrl){
+  document.getElementById('igNote').textContent = "سأضيف رابط الإنستغرام لاحقًا";
+  document.getElementById('igCard').style.opacity = "0.7";
+}
+
+/* modal controls */
+function openContact(prefill=false){
+  document.getElementById('modalContact').style.display='flex';
+  if(prefill){
+    const qn = document.getElementById('quickName').value || '';
+    const qm = document.getElementById('quickMail').value || '';
+    document.getElementById('c_name').value = qn;
+    document.getElementById('c_email').value = qm;
+    setTimeout(()=> document.getElementById('c_message').focus(), 200);
+  }
+}
+function closeContact(){ document.getElementById('modalContact').style.display='none'; }
+function openOffer(){ document.getElementById('modalOffer').style.display='flex'; }
+function closeOffer(){ document.getElementById('modalOffer').style.display='none'; }
+document.querySelectorAll('.modal-backdrop').forEach(b=>{
+  b.addEventListener('click', (ev)=>{ if(ev.target===b) b.style.display='none'; });
+});
+
+/* contact submit -> open mail client with prefilled content */
+function handleContactSubmit(e){
+  e.preventDefault();
+  const name = encodeURIComponent(document.getElementById('c_name').value || '');
+  const email = encodeURIComponent(document.getElementById('c_email').value || '');
+  const subject = encodeURIComponent(document.getElementById('c_subject').value || 'رسالة من الموقع');
+  const message = encodeURIComponent(document.getElementById('c_message').value || '');
+  const body = encodeURIComponent(`الاسم: ${decodeURIComponent(name)}%0Aالبريد: ${decodeURIComponent(email)}%0A%0A${decodeURIComponent(message)}`);
+  // compose mailto
+  const mailto = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+  window.location.href = mailto;
+  setTimeout(()=>{ alert('سيتم فتح تطبيق البريد لإرسال الرسالة.'); closeContact(); }, 300);
+}
+
+/* offer submit */
+function handleOfferSubmit(e){
+  e.preventDefault();
+  const company = encodeURIComponent(document.getElementById('o_company').value || '');
+  const email = encodeURIComponent(document.getElementById('o_email').value || '');
+  const role = encodeURIComponent(document.getElementById('o_role').value || '');
+  const details = encodeURIComponent(document.getElementById('o_details').value || '');
+  const subject = encodeURIComponent('عرض عمل: ' + decodeURIComponent(role || company));
+  const body = encodeURIComponent(`اسم الشركة/العميل: ${decodeURIComponent(company)}%0Aالبريد: ${decodeURIComponent(email)}%0Aالوظيفة/الوصف: ${decodeURIComponent(role)}%0A%0Aتفاصيل:%0A${decodeURIComponent(details)}`);
+  const mailto = `mailto:${CONFIG.email}?subject=${subject}&body=${body}`;
+  window.location.href = mailto;
+  setTimeout(()=>{ alert('سيتم فتح تطبيق البريد لإرسال العرض.'); closeOffer(); }, 300);
+}
+
+/* WhatsApp open (only if number provided) */
+function openWA(e){
+  if(e) e.preventDefault();
+  if(!CONFIG.whatsappNumber){ alert('رقم الوتساب لم يُضف بعد.'); return; }
+  const msg = encodeURIComponent('مرحبًا، أريد استعلامًا عن خدماتك.');
+  const url = 'https://wa.me/' + CONFIG.whatsappNumber + '?text=' + msg;
+  window.open(url,'_blank');
+}
+
+/* call me */
+function callMe(e){ if(e) e.preventDefault(); if(!CONFIG.phone){ alert('رقم الهاتف غير مضاف'); } else window.location.href = 'tel:' + CONFIG.phone; }
+</script>
+
+</body>
+</html>
